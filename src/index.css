@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 232 35% 97%;
+    --foreground: 234 45% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 234 45% 12%;
+    --primary: 252 82% 62%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 232 30% 93%;
+    --secondary-foreground: 234 45% 14%;
+    --muted: 232 28% 94%;
+    --muted-foreground: 230 16% 42%;
+    --accent: 190 88% 93%;
+    --accent-foreground: 192 85% 32%;
+    --destructive: 338 82% 56%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 172 72% 38%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 95% 50%;
+    --warning-foreground: 234 45% 10%;
+    --border: 232 25% 87%;
+    --input: 232 25% 84%;
+    --ring: 252 82% 62%;
+    --radius: 0.85rem;
+  }
+
+  .dark {
+    /* Deep midnight navy matching the Saku.in logo backdrop */
+    --background: 235 38% 6%;
+    --foreground: 225 40% 95%;
+    --card: 235 33% 10%;
+    --card-foreground: 225 40% 95%;
+    /* Vibrant violet-indigo from the S ribbon */
+    --primary: 252 86% 68%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 235 28% 15%;
+    --secondary-foreground: 225 32% 92%;
+    --muted: 235 26% 14%;
+    --muted-foreground: 228 18% 64%;
+    /* Electric cyan accent from the ribbon edge */
+    --accent: 192 65% 18%;
+    --accent-foreground: 186 95% 70%;
+    /* Magenta-rose accent for negative/expense */
+    --destructive: 332 82% 62%;
+    --destructive-foreground: 0 0% 100%;
+    /* Cyan-emerald for positive/income */
+    --success: 172 76% 48%;
+    --success-foreground: 235 38% 6%;
+    /* Warm coin gold accent */
+    --warning: 40 96% 58%;
+    --warning-foreground: 235 38% 8%;
+    --border: 235 24% 19%;
+    --input: 235 24% 19%;
+    --ring: 252 86% 68%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html,
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    overflow-x: hidden;
+  }
+
+  .dark body {
+    background-image:
+      radial-gradient(60rem 40rem at 15% -5%, rgba(124, 58, 237, 0.12), transparent 60%),
+      radial-gradient(50rem 35rem at 85% 0%, rgba(34, 211, 238, 0.08), transparent 55%),
+      radial-gradient(45rem 30rem at 50% 100%, rgba(236, 72, 153, 0.07), transparent 60%);
+    background-attachment: fixed;
+  }
+}
+
+.saku-gradient-text {
+  background: linear-gradient(120deg, #22d3ee 0%, #818cf8 48%, #f472b6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.saku-gradient-bg {
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 52%, #06b6d4 100%);
+}
+
+.saku-logo-glow {
+  box-shadow:
+    0 0 24px -4px rgba(139, 92, 246, 0.55),
+    0 0 42px -12px rgba(34, 211, 238, 0.45);
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--border));
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.45);
+}
